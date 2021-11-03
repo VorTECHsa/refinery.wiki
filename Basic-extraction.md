@@ -4,9 +4,8 @@ All examples are located within the spreadsheet called `basic_examples.xlsx`
 
 ## Simple table
 
-We will start with the most simple case located in `simple` spreadsheet — the way Excel spreadsheets should be actually used.
+We will start with the most simple case located in a `simple` spreadsheet — the way Excel spreadsheets should be actually used.
 There is only a single table here that needs to be parsed, so let's do that!
-You can 
 
 The whole workbook definition looks like that
 ```kotlin
@@ -33,7 +32,7 @@ val definition = WorkbookParserDefinition(
 
 Let's tackle this big chunk of code object-by-object now!
 
-`WorkbookParserDefinition` is the entrypoint of all defintions. The most important thing to know for now is that it contains a list of spreadsheet definition. And each spreadsheet parser definition contains a list of table parser defitions.
+`WorkbookParserDefinition` is the entry point of all definitions. The most important thing to know for now is that it contains a list of spreadsheet definitions. And each spreadsheet parser definition contains a list of table parser definitions.
 
 As we have multiple spreadsheets within a workbook, we applied `sheetNameFilter` to only parse a spreadsheet we needed. This is a lambda function that is simply checked against the name of the spreadsheet.
 
@@ -61,5 +60,5 @@ val parsedRecords = WorkbookParser(definition, workbook).parse()
 ```
 
 By default, all parsed records will be of type `GenericRecord` which has a `Map<String, Any>` data holder inside
-In our case we got 4 records back, and in the assertion block you can see how they look like
+In our case, we got 4 records back, and in the assertion block you can see how they look like
 
