@@ -1,9 +1,9 @@
 # Basic extraction features
 
-All the excel examples are located within the workbook called (basic_examples.xlsx)[https://github.com/VorTECHsa/refinery/blob/master/src/test/resources/examples/basic_examples.xlsx]
-All the definitions are located within the (examples folder)[https://github.com/VorTECHsa/refinery/tree/master/src/test/java/com/vortexa/refinery/example] in a form of integration tests
+All the excel examples are located within the workbook called [basic_examples.xlsx](https://github.com/VorTECHsa/refinery/blob/master/src/test/resources/examples/basic_examples.xlsx)
+All the definitions are located within the [examples folder](https://github.com/VorTECHsa/refinery/tree/master/src/test/java/com/vortexa/refinery/example) in a form of integration tests
 
-## (Simple table)[https://github.com/VorTECHsa/refinery/blob/master/src/test/java/com/vortexa/refinery/example/extraction/SimpleExample.kt]
+## [Simple table](https://github.com/VorTECHsa/refinery/blob/master/src/test/java/com/vortexa/refinery/example/extraction/SimpleExample.kt)
 
 We will start with the most simple case located in `simple` spreadsheet — the way Excel spreadsheets should be actually used.
 There is only a single table here that needs to be parsed, so let's do that!
