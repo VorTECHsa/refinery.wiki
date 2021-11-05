@@ -1,4 +1,4 @@
-# Transform features
+# Transformation features
 
 Now that we learned about extraction of the data from excel spreadsheets, let's look into how we can further consume and manipulate with this data.
 
