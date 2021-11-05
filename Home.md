@@ -6,5 +6,5 @@ At Vortexa, we receive tons of excel spreadsheets with important information. Un
 
 This documentation is a step-by-step guide of all features, starting from the simple one and then covering more and more tricky cases. As the sample data, we will use Champions League 2021 stats located in `/examples` folder
 
-* [Extraction](./Extraction.md)
-* [Transformation](./Transformation.md)
+* [Extraction](https://github.com/VorTECHsa/refinery/wiki/Extraction)
+* [Transformation](https://github.com/VorTECHsa/refinery/wiki/Transformation)
