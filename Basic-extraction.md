@@ -1,4 +1,4 @@
-# Basic extraction features
+# Extraction features
 
 All the excel examples are located within the workbook called [basic_examples.xlsx](https://github.com/VorTECHsa/refinery/blob/master/src/test/resources/examples/basic_examples.xlsx).
 
