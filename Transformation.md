@@ -12,5 +12,84 @@ However, this is a critical information for us and we want to check non-nullabil
 Apart from this, we want to store the data in a normalised way as a data class with statically typed fields.
 E.g. we know that `points` could only be integers, if it's something else — it should not pass the validation checks!
 
-To support both of the features `refinery` allows you to define the data class with custom row parser to map the values to the fields of the data class
+To support both of the features `refinery` allows you to define the data class with custom row parser to map the values to the fields of the data class.
 
+## [Custom row parser](https://github.com/VorTECHsa/refinery/blob/master/src/test/java/com/vortexa/refinery/example/transformation/CustomRowParserExample.kt)
+
+First, let's define the data class where we want to store the data:
+
+```kotlin
+data class TeamStat(
+   val team: String,
+   val group: String,
+   val plays: Int,
+   val wins: Int?,
+   val goalDiff: Int?,
+   val points: Int,
+   val date: LocalDate
+ : ParsedRecord()
+```
+
+Please note, that class should be inherited from `ParsedRecord`.
+
+Next, instead of putting all the `HeaderCell` instances directly into the definition, we need to extract them as separate variables as we will need to refer to them when we define a custom row parser:
+
+```kotlin
+val team = HeaderCell("team")
+val plays = HeaderCell("plays")
+val wins = HeaderCell("wins")
+val goalDiff = HeaderCell("goal diff")
+val points = HeaderCell("points")
+val date = HeaderCell("date")
+```
+
+Now, we need to define the custom parser.
+This custom parser should be inherited from `RowParser` with `RowParserData` and `ExceptionManager` passed as params
+
+```kotlin
+class StatParser(rowParserData: RowParserData, exceptionManager: ExceptionManager) :
+    RowParser(rowParserData, exceptionManager) {
+    override fun toRecord(row: Row): TeamStat {
+        return TeamStat(
+            team = parseRequiredFieldAsString(row, team),
+            group = rowParserData.metadata.getAnchor(),
+            plays = parseOptionalFieldAsInteger(row, plays)!!,
+            wins = parseOptionalFieldAsInteger(row, wins),
+            goalDiff = parseOptionalFieldAsInteger(row, goalDiff),
+            points = parseOptionalFieldAsInteger(row, points)!!, // todo: this should have a dedicated method called `parseRequiredFieldAsInteger`
+            date = parseOptionalFieldAsDateTime(row, date)!!.toLocalDate()
+        )
+    }
+}
+```
+
+You can see that now we are explicitly saying what extracted data should be passed to which fields. On top of this we have validation of the extracted data (e.g. `parseRequiredFieldAsString` will always return non-nullable `String` and will fail to parse the row if the value is absent).
+
+Finally, we need to combine of all that pieces of logic to the adjusted schema definition:
+
+```kotlin
+val headerColumns = setOf(team, plays, wins, goalDiff, points, date)
+val definition = WorkbookParserDefinition(
+    spreadsheetParserDefinitions = listOf(
+        SheetParserDefinition(
+            sheetNameFilter = { it == "broken stats" },
+            tableDefinitions = listOf(
+                // 1st table
+                TableParserDefinition(
+                    requiredColumns = headerColumns,
+                    anchor = "Group A",
+                    rowParserFactory = ::StatParser // referencing a class that applies a custom logic
+                ),
+                // 2nd table
+                TableParserDefinition(
+                    requiredColumns = headerColumns,
+                    anchor = "Group B",
+                    rowParserFactory = ::StatParser // referencing a class that applies a custom logic
+                )
+            )
+        )
+    )
+)
+```
+
+Note, that we have a separate parameter in `TableParserDefinition` called `rowParserFactory` that accepts a lambda (reference to our custom row parser).
