@@ -18,12 +18,12 @@ val definition = WorkbookParserDefinition(
                     tableDefinitions = listOf(
                         TableParserDefinition(
                             requiredColumns = setOf(
-                                HeaderCell("team"),
-                                HeaderCell("plays"),
-                                HeaderCell("wins"),
-                                HeaderCell("goal diff"),
-                                HeaderCell("points"),
-                                HeaderCell("date")
+                                StringHeaderCell("team"),
+                                StringHeaderCell("plays"),
+                                StringHeaderCell("wins"),
+                                StringHeaderCell("goal diff"),
+                                StringHeaderCell("points"),
+                                StringHeaderCell("date")
                             )
                         )
                     )
@@ -43,12 +43,12 @@ The most interesting part for us here is `TableDefinition`
 ```kotlin
 TableParserDefinition(
     requiredColumns = setOf(
-        HeaderCell("team"),
-        HeaderCell("plays"),
-        HeaderCell("wins"),
-        HeaderCell("goal diff"),
-        HeaderCell("points"),
-        HeaderCell("date")
+        StringHeaderCell("team"),
+        StringHeaderCell("plays"),
+        StringHeaderCell("wins"),
+        StringHeaderCell("goal diff"),
+        StringHeaderCell("points"),
+        StringHeaderCell("date")
     )
 )
 ```
