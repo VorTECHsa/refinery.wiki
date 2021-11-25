@@ -35,12 +35,12 @@ Please note, that class should be inherited from `ParsedRecord`.
 Next, instead of putting all the `HeaderCell` instances directly into the definition, we need to extract them as separate variables as we will need to refer to them when we define a custom row parser:
 
 ```kotlin
-val team = HeaderCell("team")
-val plays = HeaderCell("plays")
-val wins = HeaderCell("wins")
-val goalDiff = HeaderCell("goal diff")
-val points = HeaderCell("points")
-val date = HeaderCell("date")
+val team = StringHeaderCell("team")
+val plays = StringHeaderCell("plays")
+val wins = StringHeaderCell("wins")
+val goalDiff = StringHeaderCell("goal diff")
+val points = StringHeaderCell("points")
+val date = StringHeaderCell("date")
 ```
 
 Now, we need to define the custom parser.
