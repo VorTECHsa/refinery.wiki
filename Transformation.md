@@ -108,5 +108,5 @@ Refinery supports various different `HeaderCell` types to help parse more comple
 
 ## RowParser helper methods 
 You will find a set of methods to assist parsing the sheets into the correct datatypes e.g. `parseOptionalFieldAsInteger`. 
-In case of a required field you can use the required counterpart of those methods e.g. parseRequiredFieldAsInteger, which in case of failiure 
+In case of a required field you can use the required counterpart of those methods e.g. `parseRequiredFieldAsInteger`, which in case of failiure 
 or missing data will register a `CellParserException` and continue with the next row 
