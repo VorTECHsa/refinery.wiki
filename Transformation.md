@@ -16,13 +16,6 @@ E.g. we know that `points` could only be integers, if it's something else — it
 
 To support both of the features `refinery` allows you to define the data class with custom row parser to map the values to the fields of the data class.
 
-## HeaderCell types
-Refinery supports various different `HeaderCell` types to help parse more complex headers. So far we've seen the `StringHeaderCell` which uses a `String` or `Set` of those and works on case incensetive substrings. There are also: 
-* `SimpleHeaderCell`
-* `RegexHeaderCell`
-* `MergedHeaderCell`
-* `OrderedHeaderCell`
-
 ## [Custom row parser](https://github.com/VorTECHsa/refinery/blob/master/src/test/java/com/vortexa/refinery/example/transformation/CustomRowParserExample.kt)
 
 By default refinery uses a `GenericRowParser` that will simply convert all entries to a `Map`. 
@@ -105,3 +98,15 @@ val definition = WorkbookParserDefinition(
 ```
 
 Note, that we have a separate parameter in `TableParserDefinition` called `rowParserFactory` that accepts a lambda (reference to our custom row parser).
+
+## HeaderCell types
+Refinery supports various different `HeaderCell` types to help parse more complex headers. So far we've seen the `StringHeaderCell` which uses a `String` or `Set` of those and works on case incensetive substrings. There are also: 
+* `SimpleHeaderCell`
+* `RegexHeaderCell`
+* `MergedHeaderCell`
+* `OrderedHeaderCell`
+
+## RowParser helper methods 
+You will find a set of methods to assist parsing the sheets into the correct datatypes e.g. `parseOptionalFieldAsInteger`. 
+In case of a required field you can use the required counterpart of those methods e.g. parseRequiredFieldAsInteger, which in case of failiure 
+or missing data will register a `CellParserException` and continue with the next row 
