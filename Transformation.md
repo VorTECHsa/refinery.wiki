@@ -110,3 +110,9 @@ Refinery supports various different `HeaderCell` types to help parse more comple
 You will find a set of methods to assist parsing the sheets into the correct datatypes e.g. `parseOptionalFieldAsInteger`. 
 In case of a required field you can use the required counterpart of those methods e.g. `parseRequiredFieldAsInteger`, which in case of failiure 
 or missing data will register a `CellParserException` and continue with the next row 
+
+## Exception Management
+You will notice that you can pass an `ExceptionManager` to the `WorkbookParser`.
+Any errors that occure during processing will be registered there, so as to not halt the progress of the parsing. 
+In most cases you will find the Sheet and Row referenced in the exception as well. 
+Details on what kind of exceptions are supported can be found [here](https://github.com/VorTECHsa/refinery/blob/master/src/main/java/com/vortexa/refinery/exceptions/ManagedException.kt)
