@@ -66,6 +66,11 @@ In our case we got 4 records back, and in the assertion block you can see how th
 
 Note, that apart from the data from the table another useful metadata is extracted such as spreadsheet name and row number.
 
+### Optional columns
+You will notice that the Definition support optional collumns as well. These can be used to define the set of columns that are not
+always required to be there in order to identify a header row. However when they exist you still want to use them, 
+for example in your parser (more on that later). 
+
 ## [Multiple tables within a spreadsheet](https://github.com/VorTECHsa/refinery/blob/master/src/test/java/com/vortexa/refinery/example/extraction/MultipleTablesExample.kt)
 
 Let's look at a bit more complex example now in spreadsheet `multiple tables`.
