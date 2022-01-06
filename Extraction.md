@@ -55,7 +55,7 @@ TableParserDefinition(
 
 This way you define the header row so that `refinery` can locate it and further resolve the table location (start row, header row, end row).
 
-Then we will use supply the `WorkbookParser` with definition and workbook and invode `parse` method to get the list of parsed records back.
+Then we will use supply the `WorkbookParser` with definition and workbook and invoke `parse` method to get the list of parsed records back.
 ```kotlin
 val workbook = WorkbookFactory.create(file)
 val parsedRecords = WorkbookParser(definition, workbook).parse()
