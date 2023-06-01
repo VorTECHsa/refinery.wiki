@@ -134,6 +134,23 @@ SheetParserDefinition(
 
 Now groups information is extracted as a value of `divider` key
 
+## Table with constrained dividers
+
+The `hasDivider` option will use any single-cell row within a table as a divider. Sometimes we wish to limit which of these of we actually want to recognise. For this we can add the `allowedDividers` argument, which uses `AbstractHeaderCell` to do matching. Of all possible dividers found, only those that match one of these possible `allowedDividers` will be used - anything else will be skipped.
+
+```kotlin
+SheetParserDefinition(
+    tableDefinitions = listOf(
+        TableParserDefinition(
+            requiredColumns = headerColumns,
+            hasDivider = true,
+            allowedDividers = setOf(StringHeaderCell("Group A"), StringHeaderCell("Group B"))
+        )
+    ),
+    ...
+)
+```
+
 ## [Data with merged cells](https://github.com/VorTECHsa/refinery/blob/master/src/test/java/com/vortexa/refinery/example/extraction/MergedCellsDataExample.kt)
 
 Merged cells are handled by refinery as well, so you will see `plays` attribute in each `GenericRecord` being equal to `3`.
